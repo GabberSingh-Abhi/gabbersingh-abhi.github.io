@@ -184,6 +184,16 @@
     .project-tech { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; }
     .project-tech span { color: var(--tech-text); background: var(--tech-bg); border-radius: 5px; padding: 3px 7px; font-size: 11px; }
 
+    .project-card { transition: border-color .2s, box-shadow .2s; }
+    .project-card:hover { border-color: var(--blue); }
+    .project-card[hidden] { display: none; }
+    .project-card .extra[hidden] { display: none; }
+    .project-toggle {
+      margin-top: 10px; padding: 0; border: 0; background: none; color: var(--blue);
+      font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .project-toggle:hover { text-decoration: underline; }
+    .project-tech span.hl { background: var(--btn-primary); color: #fff; }
     .repo-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .repo-controls { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-input, .sort-select {
@@ -343,37 +353,30 @@
 
       <section class="panel reveal">
         <h2>🚀 Project Experience</h2>
+        <div id="project-chips" class="chip-row" role="group" aria-label="Filter projects by technology"></div>
         <article class="project-card">
           <h3>Secure Azure Microservices Platform</h3>
           <p>Provisioned the AKS platform and supporting Azure services as code, then automated container build and deployment workflows.</p>
           <ul class="clean">
             <li>Provisioned AKS, ACR, VNet and Key Vault using Terraform.</li>
-            <li>Built Azure DevOps pipelines to build Docker images and push them to ACR.</li>
+            <li>Built Azure DevOps pipelines to build Docker images and push them to ACR, using Docker layer caching and parallel jobs to speed up builds.</li>
+            <li>Integrated SonarQube quality gates and Trivy image scanning into the pipeline to catch code-quality issues and vulnerabilities before deployment.</li>
             <li>Used ArgoCD for GitOps-based deployment to AKS.</li>
             <li>Stored application secrets in Azure Key Vault and isolated workloads in a VNet.</li>
           </ul>
-          <div class="project-tech"><span>Terraform</span><span>Azure DevOps</span><span>AKS</span><span>ACR</span><span>ArgoCD</span></div>
-        </article>
-        <article class="project-card">
-          <h3>DevSecOps CI/CD Pipeline</h3>
-          <p>Created a GitHub Actions workflow with quality and security checks to make application builds faster and safer.</p>
-          <ul class="clean">
-            <li>Configured parallel jobs, dependency caching and Docker layer caching.</li>
-            <li>Integrated SonarQube quality gates and Trivy image scanning.</li>
-            <li>Reduced average build time from 18 minutes to 7 minutes.</li>
-            <li>Added Prometheus and Grafana dashboards for pipeline metrics.</li>
-          </ul>
-          <div class="project-tech"><span>GitHub Actions</span><span>Docker</span><span>SonarQube</span><span>Trivy</span><span>Prometheus</span><span>Grafana</span></div>
+          <div class="project-tech"><span>Terraform</span><span>Azure DevOps</span><span>AKS</span><span>ACR</span><span>ArgoCD</span><span>Docker</span><span>SonarQube</span><span>Trivy</span></div>
         </article>
         <article class="project-card">
           <h3>AWS EKS Infrastructure Automation</h3>
-          <p>Infrastructure and deployment practice focused on repeatable AWS provisioning and Kubernetes application delivery.</p>
+          <p>Infrastructure and deployment practice focused on repeatable AWS provisioning, faster CI/CD and Kubernetes application delivery.</p>
           <ul class="clean">
             <li>Used Terraform to define cloud infrastructure.</li>
             <li>Worked with EKS, container images and Kubernetes deployment resources.</li>
             <li>Applied Helm and ArgoCD concepts for repeatable application delivery.</li>
+            <li>Built GitHub Actions workflows with parallel jobs, dependency caching and Docker layer caching, reducing average build time from 18 minutes to 7 minutes.</li>
+            <li>Added Prometheus and Grafana dashboards for pipeline and application metrics.</li>
           </ul>
-          <div class="project-tech"><span>AWS</span><span>Terraform</span><span>EKS</span><span>Docker</span><span>Helm</span><span>ArgoCD</span></div>
+          <div class="project-tech"><span>AWS</span><span>Terraform</span><span>EKS</span><span>Docker</span><span>Helm</span><span>ArgoCD</span><span>GitHub Actions</span><span>Prometheus</span><span>Grafana</span></div>
         </article>
         <p class="note">Project descriptions are based on the experience and project details in my resume. Repository links are listed in the live GitHub repository section.</p>
       </section>
@@ -437,7 +440,7 @@
           <div class="achievement"><strong>99.9%</strong><span>Application availability with zero-downtime releases</span></div>
           <div class="achievement"><strong>8</strong><span>Microservices decomposed from monolithic applications</span></div>
           <div class="achievement"><strong>95%</strong><span>Security compliance across environments</span></div>
-          <div class="achievement"><strong>18 → 7 min</strong><span>Average CI build time in DevSecOps project</span></div>
+          <div class="achievement"><strong>18 → 7 min</strong><span>Average CI build time reduction in AWS EKS automation project</span></div>
         </div>
       </section>
 
@@ -583,6 +586,59 @@
       }
       requestAnimationFrame(frame);
     }
+
+    /* ---------- Projects: tech filter + expandable details ---------- */
+    (function projectsUI() {
+      const cards = [...document.querySelectorAll(".project-card")];
+      const chipsBox = el("project-chips");
+      if (!cards.length) return;
+      const PREVIEW_COUNT = 3;
+      let activeTech = "All";
+
+      cards.forEach(card => {
+        const techs = [...card.querySelectorAll(".project-tech span")].map(s => s.textContent.trim());
+        card.dataset.tech = techs.join("|");
+
+        const items = [...card.querySelectorAll("ul.clean li")];
+        if (items.length > PREVIEW_COUNT) {
+          items.slice(PREVIEW_COUNT).forEach(li => { li.classList.add("extra"); li.hidden = true; });
+          const toggle = makeElement("button", "project-toggle", `Show ${items.length - PREVIEW_COUNT} more`);
+          toggle.type = "button";
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.addEventListener("click", () => {
+            const expand = toggle.getAttribute("aria-expanded") === "false";
+            card.querySelectorAll("li.extra").forEach(li => { li.hidden = !expand; });
+            toggle.setAttribute("aria-expanded", String(expand));
+            toggle.textContent = expand ? "Show less" : `Show ${items.length - PREVIEW_COUNT} more`;
+          });
+          card.querySelector("ul.clean").after(toggle);
+        }
+      });
+
+      function applyFilter() {
+        cards.forEach(card => {
+          const techs = card.dataset.tech.split("|");
+          card.hidden = !(activeTech === "All" || techs.includes(activeTech));
+          card.querySelectorAll(".project-tech span").forEach(s => s.classList.toggle("hl", activeTech !== "All" && s.textContent.trim() === activeTech));
+        });
+        buildChips();
+      }
+
+      function buildChips() {
+        const counts = {};
+        cards.forEach(card => card.dataset.tech.split("|").forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+        const shared = Object.keys(counts).filter(t => counts[t] > 1).sort();
+        chipsBox.replaceChildren();
+        ["All", ...shared].forEach(tech => {
+          const chip = makeElement("button", "chip" + (tech === activeTech ? " active" : ""), tech);
+          chip.type = "button";
+          chip.setAttribute("aria-pressed", String(tech === activeTech));
+          chip.addEventListener("click", () => { activeTech = tech; applyFilter(); });
+          chipsBox.append(chip);
+        });
+      }
+      buildChips();
+    })();
 
     /* ---------- Repositories ---------- */
     function timeAgo(dateString) {
