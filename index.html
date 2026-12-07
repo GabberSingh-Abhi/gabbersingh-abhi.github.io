@@ -5,20 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1220">
   <meta name="description" content="Abhijeet Kishore — DevOps Engineer specializing in AWS, Azure, Kubernetes, Terraform, CI/CD, GitOps and cloud infrastructure.">
+  <meta property="og:title" content="Abhijeet Kishore | DevOps Engineer">
+  <meta property="og:description" content="DevOps Engineer | AWS & Azure | Kubernetes | Terraform | CI/CD | GitOps">
+  <meta property="og:type" content="website">
   <title>Abhijeet Kishore | DevOps Engineer</title>
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersLight ? "light" : "dark"));
+      } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+      document.documentElement.classList.add("js");
+    })();
+  </script>
   <style>
-    :root {
+    :root, :root[data-theme="dark"] {
       --bg: #0b1220;
-      --surface: #111c2e;
       --surface-2: #16243a;
       --border: #263852;
       --text: #e8eef7;
+      --heading: #e8f3ff;
       --muted: #a9b8cc;
       --blue: #67b7ff;
+      --blue-hover: #a5d6ff;
       --cyan: #62e0d0;
-      --purple: #b7a2ff;
       --green: #7ee0a1;
       --shadow: 0 12px 35px rgba(0,0,0,.18);
+      --hero-bg: linear-gradient(135deg, rgba(20,39,65,.94), rgba(15,25,43,.94));
+      --panel-bg: linear-gradient(160deg, rgba(20,33,53,.97), rgba(15,26,43,.97));
+      --card-bg: rgba(9,18,31,.58);
+      --tag-bg: #1b304b; --tag-border: #2b496b; --tag-text: #d7eaff;
+      --btn-bg: #172b45; --btn-border: #355578; --btn-text: #eaf5ff;
+      --btn-primary: #1769aa; --btn-primary-border: #318bd0;
+      --input-bg: #0b1728;
+      --eyebrow-bg: rgba(24,67,91,.3); --eyebrow-border: #31577a;
+      --tech-bg: #172b43; --tech-text: #a9d6ff;
+      --timeline-line: #315a80; --timeline-ring: #18344b;
+      --subtle: #8295ad; --meta: #9eb0c6; --subtitle: #b9d9f5;
+      --glow-1: rgba(42,116,190,.16); --glow-2: rgba(92,78,180,.12);
+    }
+    :root[data-theme="light"] {
+      --bg: #f3f7fc;
+      --surface-2: #eaf1f9;
+      --border: #d3deeb;
+      --text: #14202e;
+      --heading: #0f1c2b;
+      --muted: #4a5b70;
+      --blue: #0b64c0;
+      --blue-hover: #084a90;
+      --cyan: #0a8f84;
+      --green: #178046;
+      --shadow: 0 10px 28px rgba(30,60,100,.10);
+      --hero-bg: linear-gradient(135deg, #ffffff, #e9f1fb);
+      --panel-bg: #ffffff;
+      --card-bg: #f6f9fd;
+      --tag-bg: #e6f0fb; --tag-border: #c6daf0; --tag-text: #174a80;
+      --btn-bg: #ffffff; --btn-border: #b9cde4; --btn-text: #123a63;
+      --btn-primary: #0b64c0; --btn-primary-border: #0b64c0;
+      --input-bg: #ffffff;
+      --eyebrow-bg: #e3f6f3; --eyebrow-border: #a9ddd6;
+      --tech-bg: #e6f0fb; --tech-text: #174a80;
+      --timeline-line: #a9c4e0; --timeline-ring: #dbe9f7;
+      --subtle: #66788d; --meta: #5b6d82; --subtitle: #24527f;
+      --glow-1: rgba(42,116,190,.10); --glow-2: rgba(92,78,180,.07);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -26,42 +77,53 @@
       margin: 0;
       color: var(--text);
       background:
-        radial-gradient(ellipse at 15% 0%, rgba(42,116,190,.16), transparent 35%),
-        radial-gradient(ellipse at 90% 10%, rgba(92,78,180,.12), transparent 30%),
+        radial-gradient(ellipse at 15% 0%, var(--glow-1), transparent 35%),
+        radial-gradient(ellipse at 90% 10%, var(--glow-2), transparent 30%),
         var(--bg);
       font: 15px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s, color .25s;
     }
     a { color: var(--blue); text-decoration: none; }
-    a:hover { color: #a5d6ff; text-decoration: underline; }
+    a:hover { color: var(--blue-hover); text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
     .hero {
+      position: relative;
       padding: 54px 22px 42px;
       text-align: center;
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(135deg, rgba(20,39,65,.94), rgba(15,25,43,.94));
+      background: var(--hero-bg);
     }
+    .theme-toggle {
+      position: absolute; top: 16px; right: 18px;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--btn-text);
+      font-size: 18px; cursor: pointer; line-height: 1;
+    }
+    .theme-toggle:hover { filter: brightness(1.1); }
     .eyebrow {
-      display: inline-block;
-      padding: 5px 12px;
-      border: 1px solid #31577a;
-      border-radius: 999px;
-      color: var(--cyan);
-      background: rgba(24,67,91,.3);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      display: inline-block; padding: 5px 12px;
+      border: 1px solid var(--eyebrow-border); border-radius: 999px;
+      color: var(--cyan); background: var(--eyebrow-bg);
+      font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
     }
-    h1 { margin: 14px 0 5px; font-size: clamp(30px, 5vw, 46px); line-height: 1.15; }
-    .hero-subtitle { margin: 10px auto 18px; max-width: 760px; color: #b9d9f5; font-size: clamp(15px, 2vw, 19px); }
+    h1 { margin: 14px 0 5px; font-size: clamp(30px, 5vw, 46px); line-height: 1.15; color: var(--heading); }
+    .hero-subtitle { margin: 10px auto 6px; max-width: 760px; color: var(--subtitle); font-size: clamp(15px, 2vw, 19px); }
+    .typing-line { min-height: 28px; margin: 0 auto 14px; color: var(--cyan); font-weight: 600; font-size: 15px; }
+    .typing-line::after { content: "▍"; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
     .hero-summary { max-width: 820px; margin: 0 auto 22px; color: var(--muted); }
     .hero-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 9px 15px; border-radius: 9px; border: 1px solid #355578;
-      background: #172b45; color: #eaf5ff; font-weight: 650; font-size: 13px;
+      padding: 9px 15px; border-radius: 9px; border: 1px solid var(--btn-border);
+      background: var(--btn-bg); color: var(--btn-text); font-weight: 650; font-size: 13px; cursor: pointer;
+      font-family: inherit;
     }
-    .btn.primary { background: #1769aa; border-color: #318bd0; }
-    .btn:hover { text-decoration: none; filter: brightness(1.12); }
+    .btn.primary { background: var(--btn-primary); border-color: var(--btn-primary-border); color: #fff; }
+    .btn:hover { text-decoration: none; filter: brightness(1.1); color: inherit; }
+    .btn.primary:hover { color: #fff; }
+
     .layout {
       width: min(1380px, 100%);
       margin: 28px auto 50px;
@@ -73,62 +135,589 @@
     }
     .column { min-width: 0; }
     .panel {
-      padding: 21px;
-      margin-bottom: 19px;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      background: linear-gradient(160deg, rgba(20,33,53,.97), rgba(15,26,43,.97));
-      box-shadow: var(--shadow);
+      padding: 21px; margin-bottom: 19px;
+      border: 1px solid var(--border); border-radius: 15px;
+      background: var(--panel-bg); box-shadow: var(--shadow);
     }
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
     .panel h2 {
       display: flex; align-items: center; gap: 9px;
       margin: 0 0 15px; padding-bottom: 11px;
       border-bottom: 1px solid var(--border);
-      font-size: 19px; line-height: 1.3;
+      font-size: 19px; line-height: 1.3; color: var(--heading);
     }
-    .panel h3 { margin: 16px 0 8px; font-size: 14px; color: #dcecff; }
+    .panel h3 { margin: 16px 0 8px; font-size: 14px; color: var(--heading); }
     p { margin: 8px 0; color: var(--muted); }
     .muted { color: var(--muted); }
     .tag-list { display: flex; flex-wrap: wrap; gap: 7px; }
     .tag {
       display: inline-block; padding: 5px 9px; border-radius: 7px;
-      color: #d7eaff; background: #1b304b; border: 1px solid #2b496b;
+      color: var(--tag-text); background: var(--tag-bg); border: 1px solid var(--tag-border);
       font-size: 12px; font-weight: 600;
     }
     .contact-list { display: grid; gap: 7px; margin-top: 13px; }
     .contact-list a, .contact-list span { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .contact-list a:hover { color: var(--blue); }
     .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .metric {
-      padding: 13px 8px; text-align: center; border-radius: 10px;
-      background: var(--surface-2); border: 1px solid var(--border);
-    }
+    .metric { padding: 13px 8px; text-align: center; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
     .metric strong { display: block; color: var(--cyan); font-size: 22px; line-height: 1.3; }
     .metric span { display: block; color: var(--muted); font-size: 11px; margin-top: 3px; }
-    .timeline { border-left: 2px solid #315a80; margin: 4px 0 0 7px; padding-left: 17px; }
+    .timeline { border-left: 2px solid var(--timeline-line); margin: 4px 0 0 7px; padding-left: 17px; }
     .timeline-item { position: relative; padding: 0 0 15px; }
     .timeline-item:last-child { padding-bottom: 0; }
     .timeline-item::before {
       content: ""; position: absolute; left: -24px; top: 6px; width: 10px; height: 10px;
-      border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px #18344b;
+      border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px var(--timeline-ring);
     }
-    .timeline-item strong { color: #e8f3ff; }
+    .timeline-item strong { color: var(--heading); }
     .timeline-item small { color: var(--blue); display: block; margin: 2px 0 5px; }
     ul.clean { padding-left: 19px; margin: 8px 0; color: var(--muted); }
     ul.clean li { margin: 6px 0; }
     .project-card, .repo-card {
       padding: 15px; border: 1px solid var(--border); border-radius: 11px;
-      background: rgba(9,18,31,.58); min-width: 0;
+      background: var(--card-bg); min-width: 0;
     }
     .project-card + .project-card { margin-top: 11px; }
     .project-card h3, .repo-card h3 { margin: 0 0 6px; font-size: 15px; }
     .project-card p, .repo-card p { font-size: 13px; }
     .project-tech { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; }
-    .project-tech span {
-      color: #a9d6ff; background: #172b43; border-radius: 5px;
-      padding: 3px 7px; font-size: 11px;
-    }
+    .project-tech span { color: var(--tech-text); background: var(--tech-bg); border-radius: 5px; padding: 3px 7px; font-size: 11px; }
+
     .repo-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .repo-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-input, .sort-select {
+      padding: 9px 11px; color: var(--text); font: inherit; font-size: 13px;
+      background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; outline: none;
+    }
+    .filter-input { min-width: 170px; max-width: 100%; }
+    .filter-input:focus, .sort-select:focus { border-color: var(--blue); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 2px; }
+    .chip {
+      padding: 4px 10px; border-radius: 999px; border: 1px solid var(--tag-border);
+      background: transparent; color: var(--tag-text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--btn-primary); border-color: var(--btn-primary-border); color: #fff; }
     .repo-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
-    .repo-card { display: flex; flex-direction: column; min-height: 150px; }
+    .repo-card { display: flex; flex-direction: column; min-height: 150px; transition: transform .2s, border-color .2s; }
+    .repo-card:hover { transform: translateY(-3px); border-color: var(--blue); }
     .repo-card h3 a { overflow-wrap: anywhere; }
     .repo-card p { flex: 1; overflow-wrap: anywhere; }
+    .badge-featured {
+      display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; color: var(--cyan); border: 1px solid var(--cyan); vertical-align: middle;
+    }
+    .repo-meta { display: flex; gap: 12px; flex-wrap: wrap; color: var(--meta); font-size: 11px; margin-top: 8px; }
+    .repo-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+    .skeleton { height: 150px; border-radius: 11px; background: linear-gradient(90deg, var(--surface-2), var(--border), var(--surface-2)); background-size: 200% 100%; animation: shimmer 1.3s infinite; }
+    @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+    .contribution-wrap { overflow-x: auto; padding: 8px 0; }
+    .contribution-wrap img { display: block; width: 100%; min-width: 530px; }
+    .stats-image { display: block; max-width: 100%; height: auto; margin: 8px auto; }
+    .achievement-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .achievement { padding: 13px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+    .achievement strong { display: block; color: var(--green); font-size: 21px; }
+    .achievement span { color: var(--muted); font-size: 12px; }
+    .note { font-size: 11px; color: var(--subtle); }
+    footer { padding: 25px 15px 35px; text-align: center; color: var(--subtle); border-top: 1px solid var(--border); }
+
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; max-width: 760px; } }
+    @media (max-width: 560px) {
+      .hero { padding: 48px 16px 30px; }
+      .layout { padding: 0 13px; margin-top: 16px; gap: 0; }
+      .panel { padding: 16px; border-radius: 12px; }
+      .repo-grid { grid-template-columns: 1fr; }
+      .metric-grid { gap: 6px; }
+      .metric strong { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .typing-line::after, .skeleton { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Toggle theme">🌙</button>
+    <span class="eyebrow">Cloud • Automation • Reliability</span>
+    <h1>👋 Hi, I'm Abhijeet Kishore</h1>
+    <div class="hero-subtitle">DevOps Engineer | AWS & Azure | Kubernetes | Terraform | CI/CD | GitOps</div>
+    <div class="typing-line" id="typing" aria-hidden="true">Automating cloud delivery</div>
+    <p class="hero-summary">
+      DevOps Engineer with 3 years of experience building CI/CD automation, provisioning cloud infrastructure,
+      managing Kubernetes workloads and improving application reliability across AWS and Microsoft Azure.
+    </p>
+    <nav class="hero-links" aria-label="Social links">
+      <a class="btn primary" href="https://github.com/GabberSingh-Abhi" target="_blank" rel="noreferrer">GitHub Profile</a>
+      <a class="btn" href="https://www.linkedin.com/in/abhijeet-kishore-8889301b2/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="btn" href="mailto:abhijeetkishore3@gmail.com">Email Me</a>
+      <a class="btn" href="https://github.com/GabberSingh-Abhi?tab=repositories" target="_blank" rel="noreferrer">All Repositories</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT COLUMN -->
+    <aside class="column">
+      <section class="panel reveal">
+        <h2>👨‍💻 About Me</h2>
+        <p>
+          I work on automating software delivery and cloud operations, with a focus on repeatable infrastructure,
+          secure CI/CD workflows and reliable container platforms. My experience includes supporting application
+          delivery across development, staging and production environments.
+        </p>
+        <p>
+          I have worked with Jenkins, GitHub Actions and Azure DevOps for pipeline automation; Terraform for
+          Infrastructure as Code; and ArgoCD for GitOps-based Kubernetes delivery.
+        </p>
+        <div class="contact-list">
+          <span>📍 Pune, Maharashtra, India</span>
+          <a href="mailto:abhijeetkishore3@gmail.com">✉️ abhijeetkishore3@gmail.com</a>
+          <a href="https://www.linkedin.com/in/abhijeet-kishore-8889301b2/" target="_blank" rel="noreferrer">🔗 LinkedIn Profile</a>
+          <a href="https://github.com/GabberSingh-Abhi" target="_blank" rel="noreferrer">💻 github.com/GabberSingh-Abhi</a>
+        </div>
+      </section>
+
+      <section class="panel reveal">
+        <h2>🧰 Technical Skills</h2>
+        <h3>☁️ Cloud Platforms</h3>
+        <div class="tag-list">
+          <span class="tag">AWS</span><span class="tag">EC2</span><span class="tag">S3</span>
+          <span class="tag">IAM</span><span class="tag">VPC</span><span class="tag">EKS</span>
+          <span class="tag">ECR</span><span class="tag">Microsoft Azure</span>
+          <span class="tag">AKS</span><span class="tag">ACR</span><span class="tag">VNet</span>
+          <span class="tag">Key Vault</span>
+        </div>
+        <h3>⚙️ CI/CD & Source Control</h3>
+        <div class="tag-list">
+          <span class="tag">Jenkins</span><span class="tag">GitHub Actions</span>
+          <span class="tag">Azure DevOps</span><span class="tag">Git</span>
+          <span class="tag">Branching Strategies</span><span class="tag">Pipeline Caching</span>
+        </div>
+        <h3>🐳 Containers & Orchestration</h3>
+        <div class="tag-list">
+          <span class="tag">Docker</span><span class="tag">Kubernetes</span>
+          <span class="tag">EKS</span><span class="tag">AKS</span>
+          <span class="tag">Helm</span><span class="tag">Ingress</span>
+          <span class="tag">Rolling Updates</span><span class="tag">Autoscaling</span>
+        </div>
+        <h3>🏗️ Infrastructure as Code & GitOps</h3>
+        <div class="tag-list">
+          <span class="tag">Terraform</span><span class="tag">Ansible</span>
+          <span class="tag">ArgoCD</span><span class="tag">Reusable Modules</span>
+        </div>
+        <h3>🔐 DevSecOps & Observability</h3>
+        <div class="tag-list">
+          <span class="tag">SonarQube</span><span class="tag">Trivy</span>
+          <span class="tag">Qualys</span><span class="tag">Aqua Security</span>
+          <span class="tag">Prometheus</span><span class="tag">Grafana</span>
+        </div>
+        <h3>💻 Languages & Scripting</h3>
+        <div class="tag-list">
+          <span class="tag">Python</span><span class="tag">Shell</span>
+          <span class="tag">Bash</span><span class="tag">Java</span>
+          <span class="tag">SQL</span><span class="tag">Linux</span>
+        </div>
+      </section>
+
+      <section class="panel reveal">
+        <h2>💼 Professional Experience</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <strong>DevOps Engineer — Tata Consultancy Services</strong>
+            <small>November 2023 – Present | Pune, India</small>
+            <ul class="clean">
+              <li>Architected end-to-end CI/CD pipelines using Azure DevOps, Jenkins and GitHub Actions, incorporating Docker layer caching to reduce deployment time by 60%.</li>
+              <li>Developed reusable Infrastructure-as-Code (IaC) modules using Terraform, standardizing environment setup across development, staging and production and eliminating manual console changes.</li>
+              <li>Implemented GitOps-based continuous delivery using ArgoCD, enabling automated, consistent Kubernetes deployments and achieving 99.9% application availability with zero-downtime releases.</li>
+              <li>Decomposed monolithic applications into 8 microservices using Docker and Kubernetes, enabling independent deployments and horizontal scaling with autoscaling.</li>
+              <li>Deployed and managed production workloads on Kubernetes (Amazon EKS and Azure AKS) with autoscaling, rolling updates and automated health checks, strengthening application reliability and uptime.</li>
+              <li>Automated provisioning and lifecycle management of AWS resources using Terraform and AWS CLI scripting, reducing operational overhead and optimizing infrastructure cost by 25–30%.</li>
+              <li>Implemented DevSecOps practices with Qualys and Aqua Security for continuous vulnerability scanning and patch management, achieving 95% security compliance across environments.</li>
+              <li>Enabled real-time observability using Prometheus and Grafana dashboards and alerts covering 10 services, accelerating incident detection and root cause analysis.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel reveal">
+        <h2>🚀 Project Experience</h2>
+        <article class="project-card">
+          <h3>Secure Azure Microservices Platform</h3>
+          <p>Provisioned the AKS platform and supporting Azure services as code, then automated container build and deployment workflows.</p>
+          <ul class="clean">
+            <li>Provisioned AKS, ACR, VNet and Key Vault using Terraform.</li>
+            <li>Built Azure DevOps pipelines to build Docker images and push them to ACR.</li>
+            <li>Used ArgoCD for GitOps-based deployment to AKS.</li>
+            <li>Stored application secrets in Azure Key Vault and isolated workloads in a VNet.</li>
+          </ul>
+          <div class="project-tech"><span>Terraform</span><span>Azure DevOps</span><span>AKS</span><span>ACR</span><span>ArgoCD</span></div>
+        </article>
+        <article class="project-card">
+          <h3>DevSecOps CI/CD Pipeline</h3>
+          <p>Created a GitHub Actions workflow with quality and security checks to make application builds faster and safer.</p>
+          <ul class="clean">
+            <li>Configured parallel jobs, dependency caching and Docker layer caching.</li>
+            <li>Integrated SonarQube quality gates and Trivy image scanning.</li>
+            <li>Reduced average build time from 18 minutes to 7 minutes.</li>
+            <li>Added Prometheus and Grafana dashboards for pipeline metrics.</li>
+          </ul>
+          <div class="project-tech"><span>GitHub Actions</span><span>Docker</span><span>SonarQube</span><span>Trivy</span><span>Prometheus</span><span>Grafana</span></div>
+        </article>
+        <article class="project-card">
+          <h3>AWS EKS Infrastructure Automation</h3>
+          <p>Infrastructure and deployment practice focused on repeatable AWS provisioning and Kubernetes application delivery.</p>
+          <ul class="clean">
+            <li>Used Terraform to define cloud infrastructure.</li>
+            <li>Worked with EKS, container images and Kubernetes deployment resources.</li>
+            <li>Applied Helm and ArgoCD concepts for repeatable application delivery.</li>
+          </ul>
+          <div class="project-tech"><span>AWS</span><span>Terraform</span><span>EKS</span><span>Docker</span><span>Helm</span><span>ArgoCD</span></div>
+        </article>
+        <p class="note">Project descriptions are based on the experience and project details in my resume. Repository links are listed in the live GitHub repository section.</p>
+      </section>
+    </aside>
+
+    <!-- RIGHT COLUMN -->
+    <section class="column">
+      <section class="panel reveal">
+        <div class="repo-toolbar">
+          <h2 style="border:0;margin:0;padding:0">⭐ Popular Repositories</h2>
+          <div class="repo-controls">
+            <input id="repo-search" class="filter-input" type="search" placeholder="Filter repositories..." aria-label="Filter repositories">
+            <select id="repo-sort" class="sort-select" aria-label="Sort repositories">
+              <option value="featured">Featured</option>
+              <option value="stars">Most stars</option>
+              <option value="updated">Recently updated</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+        <p>Public repositories from my GitHub account, featuring my hands-on DevOps projects.</p>
+        <div id="language-chips" class="chip-row" role="group" aria-label="Filter by language"></div>
+        <div id="repo-status" class="note" aria-live="polite">Loading public repositories from GitHub…</div>
+        <div id="repositories" class="repo-grid" style="margin-top:13px">
+          <div class="skeleton"></div><div class="skeleton"></div>
+          <div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+        <div class="repo-actions">
+          <button id="show-more" class="btn" type="button" hidden>Show more repositories</button>
+          <a href="https://github.com/GabberSingh-Abhi?tab=repositories" target="_blank" rel="noreferrer">Browse all on GitHub ↗</a>
+        </div>
+        <p class="note">Repository cards are fetched live from GitHub's public API. Only public repositories are visible here.</p>
+      </section>
+
+      <section class="panel reveal">
+        <h2>📈 GitHub Contribution Activity</h2>
+        <p>Contribution history from my public GitHub profile.</p>
+        <div class="contribution-wrap">
+          <img id="contrib-img" src="https://ghchart.rshah.org/62e0d0/GabberSingh-Abhi" alt="GitHub contribution calendar for Abhijeet Kishore" loading="lazy">
+        </div>
+        <p><a href="https://github.com/GabberSingh-Abhi" target="_blank" rel="noreferrer">View GitHub activity and contributions ↗</a></p>
+      </section>
+
+      <section class="panel reveal">
+        <h2>📊 GitHub Overview</h2>
+        <div class="metric-grid">
+          <div class="metric"><strong id="repo-count" data-count>—</strong><span>Public repositories</span></div>
+          <div class="metric"><strong id="star-count" data-count>—</strong><span>Total stars</span></div>
+          <div class="metric"><strong id="follower-count" data-count>—</strong><span>Followers</span></div>
+        </div>
+        <p class="note">Counts are retrieved from GitHub when the page loads.</p>
+        <img id="stats-img" class="stats-image" alt="GitHub profile statistics" loading="lazy">
+        <img id="langs-img" class="stats-image" alt="Most used programming languages" loading="lazy">
+      </section>
+
+      <section class="panel reveal">
+        <h2>🏆 Career Highlights</h2>
+        <div class="achievement-grid">
+          <div class="achievement"><strong>60%</strong><span>Faster deployments through CI/CD optimization</span></div>
+          <div class="achievement"><strong>25–30%</strong><span>Infrastructure cost reduction</span></div>
+          <div class="achievement"><strong>99.9%</strong><span>Application availability with zero-downtime releases</span></div>
+          <div class="achievement"><strong>8</strong><span>Microservices decomposed from monolithic applications</span></div>
+          <div class="achievement"><strong>95%</strong><span>Security compliance across environments</span></div>
+          <div class="achievement"><strong>18 → 7 min</strong><span>Average CI build time in DevSecOps project</span></div>
+        </div>
+      </section>
+
+      <section class="panel reveal">
+        <h2>🔄 DevOps Workflow</h2>
+        <p>A typical application delivery flow across the tools I work with:</p>
+        <div class="tag-list">
+          <span class="tag">Git Push / Pull Request</span>
+          <span class="tag">Jenkins / GitHub Actions</span>
+          <span class="tag">Build & Test</span>
+          <span class="tag">SonarQube</span>
+          <span class="tag">Trivy Scan</span>
+          <span class="tag">Docker Build</span>
+          <span class="tag">ECR / ACR</span>
+          <span class="tag">GitOps Repo</span>
+          <span class="tag">ArgoCD</span>
+          <span class="tag">EKS / AKS</span>
+          <span class="tag">Prometheus & Grafana</span>
+        </div>
+        <p class="note">The exact stages and tools vary by project and environment.</p>
+      </section>
+
+      <section class="panel reveal">
+        <h2>🎓 Education & Learning</h2>
+        <p><strong style="color:var(--heading)">B.Tech — Information Technology</strong></p>
+        <p>Cochin University of Science and Technology, Kochi</p>
+        <p>2019–2023 · CGPA: 8.85</p>
+        <p><strong style="color:var(--heading)">Certification in Progress</strong></p>
+        <p>AWS Certified Solutions Architect – Associate</p>
+      </section>
+
+      <section class="panel reveal">
+        <h2>📬 Let's Connect</h2>
+        <p>Interested in DevOps engineering, cloud infrastructure, Kubernetes, CI/CD automation and GitOps opportunities.</p>
+        <div class="hero-links" style="justify-content:flex-start">
+          <a class="btn primary" href="https://www.linkedin.com/in/abhijeet-kishore-8889301b2/" target="_blank" rel="noreferrer">Connect on LinkedIn</a>
+          <a class="btn" href="mailto:abhijeetkishore3@gmail.com">Send an Email</a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    Designed and maintained by Abhijeet Kishore · DevOps Engineer ·
+    <a href="https://github.com/GabberSingh-Abhi">GitHub</a>
+  </footer>
+
+  <script>
+    /* ---------- Configuration ---------- */
+    const GITHUB_USERNAME = "GabberSingh-Abhi";
+    const PINNED_REPOSITORIES = ["opentelemetry-demo", "go-web-app"]; // always shown first (forks allowed)
+    const SKIP_TOP_REPOSITORIES = 3;   // top-ranked repos removed from the automatic list (set 0 to keep all)
+    const INITIAL_VISIBLE = 8;
+    const CACHE_MINUTES = 10;          // avoids hitting GitHub's 60 requests/hour limit for visitors
+
+    const API_BASE = "https://api.github.com";
+    const REPOSITORY_API = `${API_BASE}/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated&type=owner`;
+    const USER_API = `${API_BASE}/users/${GITHUB_USERNAME}`;
+
+    const el = id => document.getElementById(id);
+    const repositoriesElement = el("repositories");
+    const statusElement = el("repo-status");
+    const searchElement = el("repo-search");
+    const sortElement = el("repo-sort");
+    const showMoreButton = el("show-more");
+    const chipsElement = el("language-chips");
+
+    let allRepositories = [];
+    let showAllRepositories = false;
+    let activeLanguage = "All";
+
+    function makeElement(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    /* ---------- Theme ---------- */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      el("theme-toggle").textContent = theme === "light" ? "☀️" : "🌙";
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "light" ? "#f3f7fc" : "#0b1220");
+      const statsTheme = theme === "light" ? "default" : "tokyonight";
+      const base = `https://github-readme-stats.vercel.app/api`;
+      el("stats-img").src = `${base}?username=${GITHUB_USERNAME}&show_icons=true&theme=${statsTheme}&hide_border=true&rank_icon=github`;
+      el("langs-img").src = `${base}/top-langs/?username=${GITHUB_USERNAME}&layout=compact&theme=${statsTheme}&hide_border=true`;
+      el("contrib-img").src = `https://ghchart.rshah.org/${theme === "light" ? "0a8f84" : "62e0d0"}/${GITHUB_USERNAME}`;
+    }
+    el("theme-toggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      applyTheme(next);
+    });
+    applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+
+    /* ---------- Typing tagline ---------- */
+    (function typingEffect() {
+      const target = el("typing");
+      const phrases = [
+        "Automating cloud delivery",
+        "Building CI/CD pipelines",
+        "Shipping with GitOps",
+        "Running Kubernetes on EKS & AKS",
+        "Infrastructure as Code with Terraform"
+      ];
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let phraseIndex = 0, charIndex = 0, deleting = false;
+      function tick() {
+        const phrase = phrases[phraseIndex];
+        charIndex += deleting ? -1 : 1;
+        target.textContent = phrase.slice(0, charIndex);
+        let delay = deleting ? 35 : 70;
+        if (!deleting && charIndex === phrase.length) { deleting = true; delay = 1600; }
+        else if (deleting && charIndex === 0) { deleting = false; phraseIndex = (phraseIndex + 1) % phrases.length; delay = 400; }
+        setTimeout(tick, delay);
+      }
+      target.textContent = "";
+      tick();
+    })();
+
+    /* ---------- Scroll reveal ---------- */
+    (function revealOnScroll() {
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { items.forEach(i => i.classList.add("visible")); return; }
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(i => observer.observe(i));
+    })();
+
+    /* ---------- Animated counters ---------- */
+    function animateNumber(node, value) {
+      const target = Number(value) || 0;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || target === 0) { node.textContent = target; return; }
+      const duration = 800, start = performance.now();
+      function frame(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        node.textContent = Math.round(target * progress);
+        if (progress < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    /* ---------- Repositories ---------- */
+    function timeAgo(dateString) {
+      const seconds = Math.floor((Date.now() - new Date(dateString)) / 1000);
+      const units = [["year", 31536000], ["month", 2592000], ["day", 86400], ["hour", 3600], ["minute", 60]];
+      for (const [name, size] of units) {
+        const amount = Math.floor(seconds / size);
+        if (amount >= 1) return `${amount} ${name}${amount > 1 ? "s" : ""} ago`;
+      }
+      return "just now";
+    }
+
+    function buildLanguageChips() {
+      const languages = [...new Set(allRepositories.map(r => r.language).filter(Boolean))].sort();
+      chipsElement.replaceChildren();
+      if (!languages.length) return;
+      ["All", ...languages].forEach(language => {
+        const chip = makeElement("button", "chip" + (language === activeLanguage ? " active" : ""), language);
+        chip.type = "button";
+        chip.setAttribute("aria-pressed", String(language === activeLanguage));
+        chip.addEventListener("click", () => {
+          activeLanguage = language;
+          showAllRepositories = false;
+          buildLanguageChips();
+          renderRepositories();
+        });
+        chipsElement.append(chip);
+      });
+    }
+
+    function sortRepositories(list) {
+      const mode = sortElement.value;
+      const copy = [...list];
+      if (mode === "stars") copy.sort((a, b) => b.stargazers_count - a.stargazers_count);
+      else if (mode === "updated") copy.sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+      else if (mode === "name") copy.sort((a, b) => a.name.localeCompare(b.name));
+      return copy; // "featured" keeps pinned-first order
+    }
+
+    function renderRepositories() {
+      const query = searchElement.value.trim().toLowerCase();
+      const filtered = sortRepositories(allRepositories.filter(repo => {
+        const matchesLanguage = activeLanguage === "All" || repo.language === activeLanguage;
+        const searchable = `${repo.name} ${repo.description || ""} ${repo.language || ""} ${(repo.topics || []).join(" ")}`.toLowerCase();
+        return matchesLanguage && searchable.includes(query);
+      }));
+
+      const visible = showAllRepositories || query ? filtered : filtered.slice(0, INITIAL_VISIBLE);
+      repositoriesElement.replaceChildren();
+
+      if (!visible.length) {
+        repositoriesElement.append(makeElement("p", "muted", "No matching public repositories found."));
+      } else {
+        visible.forEach(repo => {
+          const card = makeElement("article", "repo-card");
+          const heading = makeElement("h3");
+          const link = makeElement("a", "", `📁 ${repo.name}`);
+          link.href = repo.html_url;
+          link.target = "_blank";
+          link.rel = "noreferrer";
+          heading.append(link);
+          if (PINNED_REPOSITORIES.includes(repo.name)) heading.append(makeElement("span", "badge-featured", "FEATURED"));
+
+          const description = makeElement("p", "", repo.description || "No description added yet.");
+          const meta = makeElement("div", "repo-meta");
+          meta.append(
+            makeElement("span", "", `⭐ ${repo.stargazers_count}`),
+            makeElement("span", "", `⑂ ${repo.forks_count} forks`),
+            makeElement("span", "", repo.language || "Language not specified"),
+            makeElement("span", "", `Updated ${timeAgo(repo.pushed_at)}`)
+          );
+          card.append(heading, description, meta);
+          repositoriesElement.append(card);
+        });
+      }
+
+      const canToggle = !query && filtered.length > INITIAL_VISIBLE;
+      showMoreButton.hidden = !canToggle;
+      showMoreButton.textContent = showAllRepositories ? "Show fewer repositories" : `Show all ${filtered.length} repositories`;
+    }
+
+    async function fetchJsonCached(url) {
+      const key = `gh-cache:${url}`;
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(key) || "null");
+        if (cached && Date.now() - cached.time < CACHE_MINUTES * 60000) return cached.data;
+      } catch (e) {}
+      const response = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+      if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+      const data = await response.json();
+      try { sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), data })); } catch (e) {}
+      return data;
+    }
+
+    async function loadGitHubData() {
+      try {
+        const [repos, user] = await Promise.all([fetchJsonCached(REPOSITORY_API), fetchJsonCached(USER_API)]);
+
+        // Keep non-fork repos, plus pinned repos even if they are forks
+        const eligible = repos.filter(repo => PINNED_REPOSITORIES.includes(repo.name) || !repo.fork);
+
+        const pinned = PINNED_REPOSITORIES
+          .map(name => eligible.find(repo => repo.name === name))
+          .filter(Boolean);
+
+        const rest = eligible
+          .filter(repo => !PINNED_REPOSITORIES.includes(repo.name))
+          .sort((a, b) => (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at)))
+          .slice(SKIP_TOP_REPOSITORIES);
+
+        allRepositories = [...pinned, ...rest];
+
+        animateNumber(el("repo-count"), user.public_repos);
+        animateNumber(el("star-count"), repos.reduce((total, repo) => total + repo.stargazers_count, 0));
+        animateNumber(el("follower-count"), user.followers);
+
+        statusElement.textContent = `Showing ${allRepositories.length} public repositories.`;
+        buildLanguageChips();
+        renderRepositories();
+      } catch (error) {
+        statusElement.textContent = "GitHub repository data could not be loaded right now (the API may be rate-limited). You can still browse the repositories directly on GitHub.";
+        repositoriesElement.replaceChildren();
+        const fallback = makeElement("a", "", "Open all GitHub repositories ↗");
+        fallback.href = `https://github.com/${GITHUB_USERNAME}?tab=repositories`;
+        fallback.target = "_blank";
+        fallback.rel = "noreferrer";
+        repositoriesElement.append(fallback);
+      }
+    }
+
+    searchElement.addEventListener("input", () => { showAllRepositories = false; renderRepositories(); });
+    sortElement.addEventListener("change", () => { showAllRepositories = false; renderRepositories(); });
+    showMoreButton.addEventListener("click", () => { showAllRepositories = !showAllRepositories; renderRepositories(); });
+
+    loadGitHubData();
+  </script>
+</body>
+</html>
